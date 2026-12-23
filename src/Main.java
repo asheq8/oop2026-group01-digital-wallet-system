@@ -76,6 +76,41 @@ public class Main {
                     }
                     break;
 
+                case 3:
+                    System.out.print("Enter payment amount: ");
+                    if (!scanner.hasNextDouble()) {
+                        System.out.println("Invalid input. Please enter a number.");
+                        scanner.next();
+                        break;
+                    }
+                    double paymentAmount = scanner.nextDouble();
+                    if (selected.makePayment(paymentAmount)) {
+                        System.out.println("Accepted; state = " + selected.getBalance());
+                    } else {
+                        System.out.println("Rejected; unchanged (state = " + selected.getBalance() + ")");
+                    }
+                    break;
+
+                case 4:
+                    System.out.println("Current balance: " + selected.getBalance());
+                    break;
+
+                case 5:
+                    System.out.print("Enter new payment limit: ");
+                    if (!scanner.hasNextDouble()) {
+                        System.out.println("Invalid input. Please enter a number.");
+                        scanner.next();
+                        break;
+                    }
+                    double newLimit = scanner.nextDouble();
+                    double prevLimit = selected.getPaymentLimit();
+                    selected.setPaymentLimit(newLimit);
+                    if (selected.getPaymentLimit() == prevLimit && newLimit != prevLimit) {
+                        System.out.println("Rejected; unchanged (limit = " + selected.getPaymentLimit() + ")");
+                    } else {
+                        System.out.println("Accepted; limit = " + selected.getPaymentLimit());
+                    }
+                    break;
 
 
                 case 0:
